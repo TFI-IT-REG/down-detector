@@ -1,4 +1,4 @@
-# Down Detector v1.3.0
+# Down Detector v1.3.4
 name: Down Detector
 
 on:
@@ -88,6 +88,10 @@ jobs:
     if: ${{ always() && !inputs.test_alert && vars.PUBLISH_PAGE == 'true' && needs.check.result != 'cancelled' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    # A GitHub Pages hiccup (5xx on deploy) shouldn't fail the run or send a failure email.
+    # Alerting happens in the check job; a long Pages outage still shows as the page's
+    # "data is old" warning.
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
