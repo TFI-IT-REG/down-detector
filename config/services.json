@@ -22,7 +22,8 @@
       "group": "Network",
       "type": "tcp",
       "host": "${VPN_HOST}",
-      "port": 443
+      "port": 443,
+      "failThreshold": 3
     },
     {
       "id": "github",

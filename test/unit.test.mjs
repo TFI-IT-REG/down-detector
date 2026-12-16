@@ -115,6 +115,22 @@ test('engine: http failThreshold 2 holds the first failure', () => {
   assert.equal(r.change.to, 'down');
 });
 
+test('engine: tcp failThreshold 3 swallows a one-run VPN blip', () => {
+  const svcVpn = { id: 'vpn', name: 'VPN', type: 'tcp', failThreshold: 3 };
+  let s = evaluate(svcVpn, ok, undefined).state;
+  let r = evaluate(svcVpn, down, s);
+  assert.equal(r.change, null, 'first failure held');
+  r = evaluate(svcVpn, ok, r.state);
+  assert.equal(r.change, null, 'recovery after a held failure sends nothing');
+  assert.equal(r.state.failCount, 0, 'count resets on recovery');
+  for (let i = 1; i <= 2; i++) {
+    r = evaluate(svcVpn, down, r.state);
+    assert.equal(r.change, null, `held on run ${i}`);
+  }
+  r = evaluate(svcVpn, down, r.state);
+  assert.equal(r.change.to, 'down', 'third straight failure alerts');
+});
+
 test('engine: maintenance flips are silent by default', () => {
   const s = evaluate(svcSP, ok, undefined).state;
   const r = evaluate(svcSP, { level: 'maintenance', summary: 'm', incidents: [] }, s);
