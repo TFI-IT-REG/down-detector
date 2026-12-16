@@ -149,7 +149,7 @@ Defaults are at the top of `config/services.json`. Any of them can be overridden
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `failThreshold` | 1 | Probe runs that must fail before alerting. Each run already retries once, 15s apart. |
+| `failThreshold` | 1 | Probe runs in a row that must fail before alerting. Each run already retries once, 15s apart. The VPN uses 3, so it has to be down about 10 minutes before anyone hears about it. |
 | `unknownThreshold` | 3 | Runs where a status feed can't be read before a "Can't check" alert. |
 | `retryDelayMs` | 15000 | Gap between a probe's first try and its retry. |
 | `slowMs` | 8000 | A probe slower than this counts as Degraded. |
